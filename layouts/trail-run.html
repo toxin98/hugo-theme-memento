@@ -13,7 +13,7 @@
       {{/* 2. 初始化统计变量 */}}
       {{ $totalRaces := len $trailPages }}
       {{ $totalDistance := 0.0 }}
-      {{ $totalElevationGain := 0 }}
+      {{ $totalAscent := 0 }}
       {{ $totalFee := 0.0 }}
 
       {{/* 3. 遍历累加 */}}
@@ -23,8 +23,8 @@
           {{ with .route.distance }}
             {{ $totalDistance = add $totalDistance (float .) }}
           {{ end }}
-          {{ with .route.ElevationGain }}
-            {{ $totalElevationGain = add $totalElevationGain (int .) }}
+          {{ with .route.ascent }}
+            {{ $totalAscent = add $totalAscent (int .) }}
           {{ end }}
           {{ with .fee.paid }}
             {{ $totalFee = add $totalFee (float .) }}
@@ -44,7 +44,7 @@
           <span class="stat-label">累计越野里程</span>
         </div>
         <div class="stat-item">
-          <span class="stat-num">{{ lang.FormatNumber 0 $totalElevationGain }} <small>m+</small></span>
+          <span class="stat-num">{{ lang.FormatNumber 0 $totalAscent }} <small>m+</small></span>
           <span class="stat-label">累计爬升</span>
         </div>
         <div class="stat-item">
