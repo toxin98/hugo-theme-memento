@@ -31,7 +31,7 @@ collections:
       - { name: body, label: Body, widget: markdown, required: true }
   - name: posts
     label: Posts
-    folder: content/posts
+    folder: /content/posts
     nested: { depth: 100, summary: '{{title}}', subfolders: true }
     meta: { path: { index_file: index } }
     summary: '{{dirname}} | {{title}}'
