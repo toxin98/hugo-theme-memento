@@ -37,10 +37,23 @@ collections:
     summary: '{{dirname}} | {{title}}'
     path: '{{slug}}/index'
     fields:
-      - { name: tags, label: Tags, widget: list, required: false }
+      - name: tags
+        label: Tags
+        widget: relation
+        multiple: true
+        collection: tags
+        search_fields: [title]
+        display_fields: [title]
+        value_field: '{{slug}}'
       - { name: featured, label: Featured, widget: image, required: false }
       - { name: title, label: Title, widget: string, required: true }
       - { name: body, label: Body, widget: markdown, required: true }
+  - name: tags
+    label: Tags
+    label_singular: Tag
+    folder: /content/tags
+    fields:
+      - { name: title, label: Title, widget: string, required: true }
   - name: ephemera
     label: Ephemera
     folder: /content/ephemera
