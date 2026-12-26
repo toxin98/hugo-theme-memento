@@ -18,7 +18,7 @@ slug:
 collections:
   - name: tags
     label: Tags
-    folder: /content/tags
+    folder: /content/cms-tags
     nested:
       folders:
         - path: posts
