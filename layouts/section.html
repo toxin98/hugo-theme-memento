@@ -1,45 +1,61 @@
 {{ define "main" }}
 
   {{ $partialPath := printf "%s-grid.html" .Section }}
+  {{ $hasPartial := templates.Exists (printf "partials/%s" $partialPath) }}
 
-  <div class="wrapper {{ .Section }} entry-group-list">
+  {{ if $hasPartial }}
 
-    <h1>{{ .Title }}</h1>
+    <div class="wrapper {{ .Section }} entry-group-list">
 
-    {{ if .Sections }}
+      <h1>{{ .Title }}</h1>
 
-      {{ $sections := slice }}
+      {{ if .Sections }}
 
-      {{ range .Sections }}
-        {{ $weight := .Weight | default 1 }}
-        {{ $sections = $sections | append (dict "section" . "weight" $weight) }}
-      {{ end }}
+        {{ $sections := slice }}
 
-      {{ range sort $sections "weight" }}
+        {{ range .Sections }}
+          {{ $weight := .Weight | default 1 }}
+          {{ $sections = $sections | append (dict "section" . "weight" $weight) }}
+        {{ end }}
 
-        <div class="entry-group">
+        {{ range sort $sections "weight" }}
 
-          <div class="entry-group-header">
-            <a href="{{ .section.RelPermalink }}">
-              <h2 class="entry-group-title">{{ .section.Title }}{{ partial "utils/icon.html" "chevron-right" }}</h2> 
-            </a>
+          <div class="entry-group">
+
+            <div class="entry-group-header">
+              <a href="{{ .section.RelPermalink }}">
+                <h2 class="entry-group-title">{{ .section.Title }}{{ partial "utils/icon.html" "chevron-right" }}</h2> 
+              </a>
+            </div>
+
+            {{ $pages := .section.RegularPagesRecursive }}
+            {{ $pages = sort $pages ".Params.dateStart" "desc" }}
+
+            {{ partial $partialPath $pages }}
+
           </div>
 
-          {{ $pages := .section.RegularPagesRecursive }}
-          {{ $pages = sort $pages ".Params.dateStart" "desc" }}
+        {{ end }}
 
-          {{ partial $partialPath $pages }}
+      {{ else }}
 
-        </div>
+        {{ partial $partialPath .Pages }}
 
       {{ end }}
 
-    {{ else }}
+    </div>
 
-      {{ partial $partialPath .Pages }}
+  {{ else }}
 
+    <h1>{{ .Title }}</h1>
+    {{ .Content }}
+    {{ range .Pages }}
+      <section>
+        <h2><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></h2>
+        {{ .Summary }}
+      </section>
     {{ end }}
 
-  </div>
+  {{ end }}
 
 {{ end }}
