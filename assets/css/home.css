@@ -26,16 +26,16 @@
 }
 
 .social-list a {
-  text-decoration: none;
   color: inherit;
+  text-decoration: none;
   display: flex;
   /* align-items: center; */
   /* justify-content: center; */
 }
 
 .updates-card a {
-  text-decoration: none;
   color: inherit;
+  text-decoration: none;
 }
 
 .updates-card a:hover{

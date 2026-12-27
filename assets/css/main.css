@@ -1,11 +1,11 @@
-@import 'home.css';
-@import 'notes.css';
-@import 'posts.css';
-@import 'projects.css';
-@import 'things.css';
-@import 'gallery.css';
-@import 'ephemera.css';
-@import 'share.css';
+@import "home.css";
+@import "notes.css";
+@import "posts.css";
+@import "projects.css";
+@import "things.css";
+@import "gallery.css";
+@import "ephemera.css";
+@import "share.css";
 
 :root {
   --header-height: 52px;
@@ -33,6 +33,11 @@
 }
 
 body {
+  /* color: #222; */
+  /* font-family: sans-serif; */
+  /* line-height: 1.5; */
+  /* margin: 1rem; */
+  /* max-width: 768px; */
   background: var(--body-bg);
   color: var(--text-color-primary);
   font-family: sans-serif;
@@ -109,8 +114,8 @@ header {
 }
 
 .site-brand {
-  text-decoration: none;
   color: inherit;
+  text-decoration: none;
   font-size: 26px;
   font-weight: 700;
   line-height: 1;
@@ -171,16 +176,16 @@ main > nav > ul {
 }
 
 main > nav > ul a {
-  text-decoration: none;
   color: inherit;
+  text-decoration: none;
 }
 
 main > nav > ul a {
   height: 100%;
   display: flex;
   align-items: center;
-  text-decoration: none;
   color: inherit;
+  text-decoration: none;
   font-weight: 500;
   position: relative;
 }
@@ -275,8 +280,8 @@ main {
 }
 
 .stretched-link {
-  text-decoration: none;
   color: inherit;
+  text-decoration: none;
 }
 
 .stretched-link:hover {
@@ -404,8 +409,8 @@ main {
 }
 
 #TableOfContents a {
-  text-decoration: none;
   color: inherit;
+  text-decoration: none;
 }
 
 #TableOfContents a:hover,
@@ -429,8 +434,8 @@ main {
 }
 
 .breadcrumb-list a {
-  text-decoration: none;
   color: #04407c;
+  text-decoration: none;
   transition: color 0.2s;
 }
 
@@ -534,8 +539,8 @@ main {
 }
 
 .entry-group-header a {
-  text-decoration: none;
   color: inherit;
+  text-decoration: none;
 }
 
 .entry-group-header a:hover{
@@ -553,8 +558,8 @@ main {
 }
 
 .entry-link {
-  text-decoration: none;
   color: inherit;
+  text-decoration: none;
 }
 
 .entry-title {
